@@ -6,12 +6,14 @@ server:
 spring:
   application:
     name: clientes-microservice
+  # Default: H2 local. Remoto: --spring.profiles.active=prod + DB_URL/DB_USER/DB_PASSWORD
+  # Ver application-prod.yml y run-prod.ps1
 
   datasource:
-    url: jdbc:h2:mem:clientesdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    url: jdbc:h2:mem:clientes;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
     driver-class-name: org.h2.Driver
     username: sa
-    password: ""
+    password:
 
   h2:
     console:

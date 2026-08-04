@@ -1,0 +1,36 @@
+# Perfil: prod — PostgreSQL remota (Render)
+# Activar: --spring.profiles.active=prod  |  .\run-prod.ps1
+#
+# Crea solo tablas propias: clientes, direcciones (ddl-auto=update).
+# Credenciales por variables de entorno (no hardcodear secretos).
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+
+  h2:
+    console:
+      enabled: false
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+
+logging:
+  level:
+    com.audifarma: INFO
+    org.hibernate.SQL: WARN

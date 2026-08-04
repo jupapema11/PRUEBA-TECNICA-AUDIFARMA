@@ -3,8 +3,6 @@ package com.audifarma.clientes.infrastructure.adapter.out.persistence;
 import com.audifarma.clientes.domain.exception.ClienteNotFoundException;
 import com.audifarma.clientes.domain.model.Cliente;
 import com.audifarma.clientes.domain.model.Direccion;
-import com.audifarma.clientes.domain.model.TipoDireccion;
-import com.audifarma.clientes.domain.model.TipoDocumento;
 import com.audifarma.clientes.domain.port.out.ClienteRepositoryPort;
 import com.audifarma.clientes.infrastructure.adapter.out.persistence.entity.ClienteEntity;
 import com.audifarma.clientes.infrastructure.adapter.out.persistence.entity.DireccionEntity;
